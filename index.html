@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WLai — 把镜头讲清楚，不让模型猜</title>
+<meta name="description" content="本地优先的 AI 视频导演工作台。连接故事、分镜、视觉锚点、生成画布和时间线，也可通过 MCP 与 Skills 从一句话推进到可编辑初稿。">
+<meta name="theme-color" content="#04060c">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<div class="orb a"></div><div class="orb b"></div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">W<i>L</i>AI</a>
+    <nav><a href="#product">产品</a><a href="#workflow">工作流</a><a href="#download">下载</a><a href="#faq">问答</a></nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <div class="hero">
+    <span class="tag">LOCAL-FIRST · AI VIDEO WORKBENCH</span>
+    <h1>把镜头讲清楚，<br><span class="grad">不让模型猜。</span></h1>
+    <p class="lede"><span id="type" data-text="故事、分镜、视觉锚点、生成画布与时间线，保持在同一个上下文里。"></span><span class="cursor"></span></p>
+    <a class="btn" href="#download">下载 WLai</a>
+    <a class="btn ghost" href="#workflow">看工作流</a>
+    <div class="flow" aria-label="工作流程">
+      <span data-d="故事与角色先落成文字，成为后面所有镜头共享的上下文。">故事</span><b>──▶</b>
+      <span data-d="把故事拆成镜头，每个镜头都带着前后文。">分镜</span><b>──▶</b>
+      <span data-d="先固定人物、场景、道具、构图与风格，让后续镜头继承同一组锚点。">视觉锚点</span><b>──▶</b>
+      <span data-d="在全局序列里摆素材、写提示词、调用生成，参考与结果同屏可见。">生成画布</span><b>──▶</b>
+      <span data-d="把结果排成时间线，得到可编辑的初稿。">时间线</span>
+    </div>
+    <p class="note" id="flowdesc">点击节点查看每一步做什么。</p>
+  </div>
+
+  <div class="stats rv">
+    <div><strong>3</strong><small>Windows / macOS Apple Silicon / macOS Intel</small></div>
+    <div><strong>LOCAL</strong><small>项目与素材保存在你的电脑上</small></div>
+    <div><strong>MCP</strong><small>让 AI 助手直接调用 WLai</small></div>
+    <div><strong>0</strong><small>无需网站账户</small></div>
+  </div>
+
+  <section id="product">
+    <div class="kick rv">// PRODUCT</div>
+    <h2 class="rv">为导演工作流而做</h2>
+    <div class="grid">
+      <div class="card rv"><small>01 / CONTEXT</small><h3>上下文持续连接</h3><p>故事、角色、分镜和生成记录在一起，每一步都知道前面发生过什么。</p></div>
+      <div class="card rv"><small>02 / ANCHORS</small><h3>先锁定世界</h3><p>先固定人物、场景、道具、构图和风格，后续镜头继承同一组视觉锚点，减少人物与空间漂移。</p></div>
+      <div class="card rv"><small>03 / CANVAS</small><h3>在画布上导演</h3><p>在全局序列中摆素材、写提示词、调用生成，参考、结果和下一镜头放在同一张导演桌上。</p></div>
+      <div class="card rv"><small>04 / AGENT</small><h3>一句话推进初稿</h3><p>Claude Code、Codex、Cursor 等助手通过 MCP 与 Skills 调用 WLai，建立项目、生成分镜、连接参考；最终画面由你决定。</p></div>
+    </div>
+  </section>
+
+  <section id="workflow">
+    <div class="kick rv">// AGENT WORKFLOW</div>
+    <h2 class="rv">一句话，到可编辑初稿</h2>
+    <div class="term rv" id="term" aria-label="工作流示意">
+      <div class="bar"><i></i><i></i><i></i><span>wlai · mcp session（示意）</span></div>
+      <pre id="termbody"></pre>
+    </div>
+  </section>
+
+  <section id="download">
+    <div class="kick rv">// DOWNLOAD</div>
+    <h2 class="rv">下载 <span id="ver" class="grad"></span></h2>
+    <div class="grid">
+      <a class="card dl rv" data-os="win" href="https://github.com/hhhaiai/WLai-release/releases/latest"><small>WINDOWS</small><h3>Windows x64</h3><p><code>WLai-win-x64.exe</code></p></a>
+      <a class="card dl rv" data-os="mac-arm" href="https://github.com/hhhaiai/WLai-release/releases/latest"><small>MACOS</small><h3>Apple Silicon</h3><p><code>WLai-mac-arm64.dmg</code></p></a>
+      <a class="card dl rv" data-os="mac-x64" href="https://github.com/hhhaiai/WLai-release/releases/latest"><small>MACOS</small><h3>Intel</h3><p><code>WLai-mac-x64.dmg</code></p></a>
+    </div>
+    <p class="note" id="hint">每个版本附带 <code>SHA256SUMS.txt</code>，下载后建议校验。<a href="https://github.com/hhhaiai/WLai-release/releases">全部版本</a></p>
+  </section>
+
+  <section id="faq">
+    <div class="kick rv">// FAQ</div>
+    <h2 class="rv">常见问题</h2>
+    <details class="rv"><summary>需要注册账户吗？</summary><p>不需要网站账户。</p></details>
+    <details class="rv"><summary>我的素材会被上传吗？</summary><p>WLai 不把项目素材上传到自己的服务器。使用在线模型生成时，内容会发送到你自己配置的模型服务。</p></details>
+    <details class="rv"><summary>怎么确认安装包没被改动？</summary><p>对照该版本的 SHA256SUMS.txt：macOS 用 <code>shasum -a 256 文件名</code>，Windows 用 <code>Get-FileHash 文件名 -Algorithm SHA256</code>。</p></details>
+    <details class="rv"><summary>遇到问题怎么反馈？</summary><p>到 <a href="https://github.com/hhhaiai/WLai-release/issues">Issues</a> 提交，写明系统版本、WLai 版本和复现步骤。请勿贴账号、API Key 或 Cookie。</p></details>
+  </section>
+
+  <footer>© WLai · <a href="https://github.com/hhhaiai/WLai-release">GitHub</a></footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>
