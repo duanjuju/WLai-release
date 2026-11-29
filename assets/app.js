@@ -54,7 +54,7 @@
 
   // 终端示意：进入视口后逐行输出（纯演示文案，非真实运行记录）
   var tb = document.getElementById('termbody');
-  if (tb) {
+  if (tb && 'IntersectionObserver' in window) {
     var lines = [
       '<span class="u">&gt; 帮我做一个 30 秒的雨夜追逐短片</span>',
       '<span class="d">[mcp] 创建项目 …</span> <span class="ok">ok</span>',
@@ -75,20 +75,42 @@
     }, { threshold: .4 }).observe(document.getElementById('term'));
   }
 
-  // 最新版本号：取自 GitHub Releases，失败则不显示
-  var ver = document.getElementById('ver');
-  if (ver && window.fetch) {
-    fetch('https://api.github.com/repos/hhhaiai/WLai-release/releases/latest')
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (j) { if (j && j.tag_name) ver.textContent = j.tag_name; })
-      .catch(function () {});
+  var shareCopy = document.getElementById('share-copy');
+  var shareNative = document.getElementById('share-native');
+  var shareUrl = document.getElementById('share-url');
+  var shareStatus = document.getElementById('share-status');
+  if (shareUrl && shareStatus && shareCopy) {
+    shareCopy.hidden = false;
+    shareCopy.addEventListener('click', async function () {
+      try {
+        await navigator.clipboard.writeText(shareUrl.value);
+        shareStatus.textContent = '官网地址已复制。';
+      } catch (error) {
+        shareUrl.focus();
+        shareUrl.select();
+        shareStatus.textContent = '已选中官网地址，请手动复制。';
+      }
+    });
+  }
+  if (shareUrl && shareStatus && shareNative && navigator.share) {
+    shareNative.hidden = false;
+    shareNative.addEventListener('click', function () {
+      shareStatus.textContent = '';
+      navigator.share({ title: document.title, url: shareUrl.value })
+        .catch(function (error) {
+          if (error.name !== 'AbortError') shareStatus.textContent = '系统分享不可用，请复制官网地址或下载二维码卡片。';
+        });
+    });
   }
 
   // 滚动出现
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { threshold: .12 });
-  document.querySelectorAll('.rv').forEach(function (el) { io.observe(el); });
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: .12 });
+    document.querySelectorAll('.rv').forEach(function (el) { io.observe(el); });
+    document.documentElement.classList.add('reveal');
+  }
 
   // 卡片跟随光效
   document.querySelectorAll('.card').forEach(function (c) {
@@ -102,7 +124,6 @@
   var ua = navigator.userAgent || '', pf = navigator.platform || '', os = null;
   if (/win/i.test(pf + ua)) os = 'win';
   else if (/mac/i.test(pf + ua)) {
-    os = 'mac-x64'; // shortcut: 浏览器无法可靠区分 Apple Silicon,默认 Intel 仅作提示
     try {
       var g = document.createElement('canvas').getContext('webgl'), x = g && g.getExtension('WEBGL_debug_renderer_info');
       if (x && /apple m/i.test(g.getParameter(x.UNMASKED_RENDERER_WEBGL))) os = 'mac-arm';

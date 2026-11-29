@@ -6,7 +6,14 @@
 <title>WLai — 把镜头讲清楚，不让模型猜</title>
 <meta name="description" content="本地优先的 AI 视频导演工作台。连接故事、分镜、视觉锚点、生成画布和时间线，也可通过 MCP 与 Skills 从一句话推进到可编辑初稿。">
 <meta name="theme-color" content="#04060c">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="canonical" href="https://duanjuju.github.io/WLaiRelease/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="WLai — 把镜头讲清楚，不让模型猜">
+<meta property="og:description" content="本地优先的 AI 视频导演工作台。扫码访问官网，下载 Windows 与 macOS 版本。">
+<meta property="og:url" content="https://duanjuju.github.io/WLaiRelease/">
+<meta property="og:image" content="https://duanjuju.github.io/WLaiRelease/assets/wlai-share-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css?v=2">
 </head>
 <body>
 <canvas id="net" aria-hidden="true"></canvas>
@@ -65,13 +72,47 @@
 
   <section id="download">
     <div class="kick rv">// DOWNLOAD</div>
-    <h2 class="rv">下载 <span id="ver" class="grad"></span></h2>
+    <h2 class="rv">下载 <span id="ver" class="grad">v0.0.1-beta.2</span></h2>
     <div class="grid">
-      <a class="card dl rv" data-os="win" href="https://github.com/hhhaiai/WLai-release/releases/latest"><small>WINDOWS</small><h3>Windows x64</h3><p><code>WLai-win-x64.exe</code></p></a>
-      <a class="card dl rv" data-os="mac-arm" href="https://github.com/hhhaiai/WLai-release/releases/latest"><small>MACOS</small><h3>Apple Silicon</h3><p><code>WLai-mac-arm64.dmg</code></p></a>
-      <a class="card dl rv" data-os="mac-x64" href="https://github.com/hhhaiai/WLai-release/releases/latest"><small>MACOS</small><h3>Intel</h3><p><code>WLai-mac-x64.dmg</code></p></a>
+      <article class="card dl rv" data-os="win">
+        <small>WINDOWS</small><h3>Windows x64</h3><p><code>WLai-win-x64-v0.0.1-beta.2.exe</code></p>
+        <div class="download-links">
+          <a href="https://github.com/duanjuju/WLaiRelease/releases/download/v0.0.1-beta.2/WLai-win-x64-v0.0.1-beta.2.exe" aria-label="GitHub 下载 Windows x64 安装包">GitHub 下载</a>
+          <a href="https://ghproxy.net/https://github.com/duanjuju/WLaiRelease/releases/download/v0.0.1-beta.2/WLai-win-x64-v0.0.1-beta.2.exe" aria-label="国内镜像下载 Windows x64 安装包">国内镜像</a>
+        </div>
+      </article>
+      <article class="card dl rv" data-os="mac-arm">
+        <small>MACOS</small><h3>Apple Silicon</h3><p><code>WLai-mac-arm64-v0.0.1-beta.2.dmg</code></p>
+        <div class="download-links">
+          <a href="https://github.com/duanjuju/WLaiRelease/releases/download/v0.0.1-beta.2/WLai-mac-arm64-v0.0.1-beta.2.dmg" aria-label="GitHub 下载 macOS Apple Silicon 安装包">GitHub 下载</a>
+          <a href="https://ghproxy.net/https://github.com/duanjuju/WLaiRelease/releases/download/v0.0.1-beta.2/WLai-mac-arm64-v0.0.1-beta.2.dmg" aria-label="国内镜像下载 macOS Apple Silicon 安装包">国内镜像</a>
+        </div>
+      </article>
+      <article class="card dl rv" data-os="mac-x64">
+        <small>MACOS</small><h3>Intel</h3><p><code>WLai-mac-x64-v0.0.1-beta.2.dmg</code></p>
+        <div class="download-links">
+          <a href="https://github.com/duanjuju/WLaiRelease/releases/download/v0.0.1-beta.2/WLai-mac-x64-v0.0.1-beta.2.dmg" aria-label="GitHub 下载 macOS Intel 安装包">GitHub 下载</a>
+          <a href="https://ghproxy.net/https://github.com/duanjuju/WLaiRelease/releases/download/v0.0.1-beta.2/WLai-mac-x64-v0.0.1-beta.2.dmg" aria-label="国内镜像下载 macOS Intel 安装包">国内镜像</a>
+        </div>
+      </article>
     </div>
-    <p class="note" id="hint">每个版本附带 <code>SHA256SUMS.txt</code>，下载后建议校验。<a href="https://github.com/hhhaiai/WLai-release/releases">全部版本</a></p>
+    <p class="note">当前为测试版。ghproxy.net 镜像中断时可切换 GitHub 下载。<a href="https://github.com/duanjuju/WLaiRelease/releases/tag/v0.0.1-beta.2">版本说明与校验值</a> · <a href="https://github.com/duanjuju/WLaiRelease/releases">全部版本</a> · <a href="#share-card">分享 WLai</a></p>
+    <div class="share-card card rv" id="share-card">
+      <div class="share-copy">
+        <h3>分享 WLai</h3>
+        <label for="share-url" class="share-url-label">官网地址</label>
+        <input id="share-url" class="share-url" type="url" value="https://duanjuju.github.io/WLaiRelease/" readonly>
+        <div class="share-actions">
+          <button class="btn share-btn" id="share-copy" type="button" hidden>复制地址</button>
+          <button class="btn ghost share-btn" id="share-native" type="button" hidden>系统分享</button>
+          <a class="btn ghost share-btn" href="assets/wlai-share-card.png" download="WLai-share-card.png">下载二维码卡片</a>
+        </div>
+        <p id="share-status" role="status"></p>
+      </div>
+      <a class="share-preview" href="assets/wlai-share-card.png" target="_blank" rel="noopener" aria-label="查看二维码卡片大图">
+        <img src="assets/wlai-share-card.png" width="1200" height="630" alt="含 WLai 官网网址与二维码的分享卡片">
+      </a>
+    </div>
   </section>
 
   <section id="faq">
@@ -79,12 +120,12 @@
     <h2 class="rv">常见问题</h2>
     <details class="rv"><summary>需要注册账户吗？</summary><p>不需要网站账户。</p></details>
     <details class="rv"><summary>我的素材会被上传吗？</summary><p>WLai 不把项目素材上传到自己的服务器。使用在线模型生成时，内容会发送到你自己配置的模型服务。</p></details>
-    <details class="rv"><summary>怎么确认安装包没被改动？</summary><p>对照该版本的 SHA256SUMS.txt：macOS 用 <code>shasum -a 256 文件名</code>，Windows 用 <code>Get-FileHash 文件名 -Algorithm SHA256</code>。</p></details>
-    <details class="rv"><summary>遇到问题怎么反馈？</summary><p>到 <a href="https://github.com/hhhaiai/WLai-release/issues">Issues</a> 提交，写明系统版本、WLai 版本和复现步骤。请勿贴账号、API Key 或 Cookie。</p></details>
+    <details class="rv"><summary>怎么确认安装包没被改动？</summary><p>在 macOS 上用 <code>shasum -a 256 文件名</code>，在 Windows 上用 <code>Get-FileHash 文件名 -Algorithm SHA256</code>，然后与 GitHub Release 上对应安装包的 SHA-256 校验值比较。</p></details>
+    <details class="rv"><summary>遇到问题怎么反馈？</summary><p>到 <a href="https://github.com/duanjuju/WLaiRelease/issues">Issues</a> 提交，写明系统版本、WLai 版本和复现步骤。请勿贴账号、API Key 或 Cookie。</p></details>
   </section>
 
-  <footer>© WLai · <a href="https://github.com/hhhaiai/WLai-release">GitHub</a></footer>
+  <footer>© WLai · <a href="https://github.com/duanjuju/WLaiRelease">GitHub</a></footer>
 </main>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=2"></script>
 </body>
 </html>
